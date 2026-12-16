@@ -1,0 +1,12 @@
+{
+  "name": "tonight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type what is in your fridge, swipe through the meals you can cook tonight, keep the ones you want.",
+  "homepage": "https://muhammed-a-coder.github.io/Tonight/",
+  "license": "MIT",
+  "author": "Muhammed Azzouz Ali (https://github.com/muhammed-a-coder)",
+  "scripts": {
+    "test": "node --test test/logic.test.js"
+  }
+}

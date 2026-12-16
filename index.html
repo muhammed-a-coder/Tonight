@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tonight: swipe through what you can actually cook</title>
+    <meta
+      name="description"
+      content="Type what is in your fridge and cupboards, then swipe through the meals you can cook tonight. The ones you keep are your shortlist."
+    />
+    <meta name="theme-color" content="#fbf7f0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbf7f0'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232f6b4f' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23d99a2b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="head">
+        <h1 class="mark">TONIGHT<span>.</span></h1>
+        <p class="tagline">Type what is in your fridge. Swipe through what you can actually cook, and keep the ones you want.</p>
+      </header>
+
+      <main>
+        <section id="kitchen-view" hidden>
+          <p class="line" id="kitchen-line"></p>
+          <form id="ingredient-form" class="add-row" autocomplete="off">
+            <input
+              id="ingredient-input"
+              placeholder="What is in there?"
+              maxlength="30"
+              aria-label="An ingredient you have"
+            />
+            <button class="btn primary" type="submit">Add</button>
+          </form>
+          <div class="chips" id="pantry-chips"></div>
+          <p class="label">Quick add</p>
+          <div class="chips" id="suggestions"></div>
+          <p class="note" id="staples"></p>
+          <div class="settings" id="settings"></div>
+          <div class="foot-actions">
+            <button class="btn ghost" data-act="clear-kitchen">Empty the kitchen</button>
+            <button class="btn ghost" data-act="export">Export</button>
+            <button class="btn ghost" data-act="import">Import</button>
+            <button class="btn ghost danger" data-act="reset">Reset</button>
+          </div>
+          <p class="note">
+            Everything stays in this browser and nothing leaves it. Export writes a JSON file you can import on
+            another phone or laptop.
+          </p>
+        </section>
+
+        <section id="deck-view" hidden>
+          <p class="line" id="deck-progress"></p>
+          <div id="deck-area"></div>
+          <div class="deck-actions" id="deck-actions">
+            <button class="round pass" data-act="pass" aria-label="Not tonight">✕</button>
+            <button class="round undo" data-act="undo" aria-label="Undo the last swipe">↺</button>
+            <button class="round keep" data-act="keep" aria-label="Keep for tonight">♥</button>
+          </div>
+        </section>
+
+        <section id="tonight-view" hidden>
+          <div id="tonight-list"></div>
+          <p class="note" id="cooked-line"></p>
+        </section>
+      </main>
+
+      <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    </div>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-card" id="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="src/logic.js"></script>
+    <script src="src/store.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

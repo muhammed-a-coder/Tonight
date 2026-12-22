@@ -111,13 +111,27 @@ body {
 }
 
 #deck-view {
-  margin-block: auto;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: var(--s-2);
+}
+
+#deck-area {
+  display: flex;
+  flex: 1;
+  min-height: 19rem;
+}
+
+.deck {
+  flex: 1;
 }
 
 /* ---------- head ---------- */
 
 .head {
-  padding-bottom: var(--s-5);
+  padding-bottom: var(--s-4);
 }
 
 .mark {
@@ -383,6 +397,11 @@ body {
   margin-bottom: var(--s-4);
 }
 
+.deck-empty {
+  flex: 1;
+  justify-content: center;
+}
+
 .deck {
   position: relative;
   display: grid;
@@ -551,7 +570,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: var(--s-4);
-  padding: var(--s-2) 0 var(--s-4);
+  padding: var(--s-2) 0 var(--s-2);
 }
 
 .round {
